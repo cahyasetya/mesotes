@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mesotes</title>
+    <link rel="stylesheet" href="./node_modules/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Side panel: everything that isn't the map -->
+      <aside id="panel">
+        <header class="panel-header">
+          <h1 class="app-title">Mesotes <span class="app-title-greek">μεσότης</span></h1>
+          <p class="app-tagline">The fairest meeting point, by real travel time.</p>
+        </header>
+
+        <!-- Milestone 1: the people on the map -->
+        <section id="people-section" class="card">
+          <h2 class="card-title">People</h2>
+          <!-- Filled in by ui.ts: one <li class="list-item"> per person -->
+          <ul id="people-list" class="list" data-empty="Nobody yet."></ul>
+        </section>
+
+        <!-- Messages for the user: "Finding the fairest spot…", errors -->
+        <p id="status" class="status" hidden></p>
+
+        <!-- Milestones 3–4: the fairness result (hidden until there is one) -->
+        <section id="result-section" class="card" hidden>
+          <h2 class="card-title">Fairest spot</h2>
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-label">Longest trip</span>
+              <span id="stat-longest" class="stat-value">–</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Gap</span>
+              <span id="stat-gap" class="stat-value">–</span>
+            </div>
+          </div>
+          <p id="stat-verdict" class="verdict"></p>
+          <!-- e.g. "The middle of the map would make Dewi drive 19 min." -->
+          <p id="stat-compare" class="stat-compare"></p>
+        </section>
+
+        <!-- Milestone 5: cafés near the fair spot -->
+        <section id="places-section" class="card">
+          <h2 class="card-title">Cafés near the spot</h2>
+          <!-- Filled in by ui.ts: one <li class="list-item"> per café -->
+          <ul id="places-list" class="list" data-empty="Looking for cafés…"></ul>
+        </section>
+
+        <footer class="panel-footer">
+          <!-- Filled in by ui.ts showDataUpdated() once Overpass answers -->
+          <p id="data-updated" class="data-note" hidden></p>
+          Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>
+        </footer>
+      </aside>
+
+      <!-- The map. Leaflet draws everything inside this box. -->
+      <main id="map"></main>
+    </div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
